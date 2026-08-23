@@ -9,6 +9,12 @@ class AppLocalizationsFa extends AppLocalizations {
   AppLocalizationsFa([String locale = 'fa']) : super(locale);
 
   @override
+  String get addedToPinned => 'به پین‌شده‌ها اضافه شد';
+
+  @override
+  String get alreadyPinned => 'این مورد قبلاً پین شده است';
+
+  @override
   String get appName => 'قیمتو!!';
 
   @override
@@ -21,19 +27,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get appearSystem => 'سیستم';
 
   @override
-  String get addedToPinned => 'به پین‌شده‌ها اضافه شد';
-
-  @override
-  String get alreadyPinned => 'این مورد قبلاً پین شده است';
-
-  @override
   String get cancel => 'لغو';
 
   @override
-  String get emptyPinned => 'هنوز چیزی پین نشده است';
-
-  @override
-  String get removedFromPinned => 'از پین‌شده‌ها حذف شد';
+  String get emptyPinned => 'چیزی پین نشده';
 
   @override
   String get remove => 'حذف';
@@ -43,6 +40,9 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get removePinTitle => 'حذف از پین‌شده‌ها؟';
+
+  @override
+  String get removedFromPinned => 'از پین‌شده‌ها حذف شد';
 
   @override
   String get titleAbout => 'درباره برنامه';
@@ -75,8 +75,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get titleLightMode => 'حالت روز';
 
   @override
-  String get titlePinned => 'پین شده ها';
+  String get titlePinned => 'پین‌شده‌ها';
 
   @override
   String get titleSettings => 'تنظیمات';
+
+  @override
+  String get titleVersion => 'نسخه';
 }

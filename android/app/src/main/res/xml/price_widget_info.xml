@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Metadata for the 2x2 price widget.
+
+     The configure activity doubles as the editor: the launcher starts it
+     during placement AND whenever the user long-presses a placed widget and
+     picks "Edit price" from the context menu. Tapping a placed widget just
+     opens the app (PendingIntent set by PriceWidgetProvider). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="140dp"
+    android:minHeight="140dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/price_widget"
+    android:configure="com.rivethorn.gheymato.PriceWidgetConfigureActivity"
+    android:resizeMode="none"
+    android:widgetCategory="home_screen" />

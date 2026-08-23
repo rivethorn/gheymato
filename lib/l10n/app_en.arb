@@ -1,17 +1,17 @@
 {
   "@@locale": "en",
+  "addedToPinned": "Added to pinned",
+  "alreadyPinned": "Already pinned",
   "appName": "Gheymato!!",
   "appearDark": "Dark",
   "appearLight": "Light",
   "appearSystem": "System",
-  "addedToPinned": "Added to pinned",
-  "alreadyPinned": "Already pinned",
   "cancel": "Cancel",
   "emptyPinned": "Nothing pinned yet",
-  "removedFromPinned": "Removed from pinned",
   "remove": "Remove",
   "removePinMessage": "This item will be removed from your pinned list.",
   "removePinTitle": "Remove from pinned?",
+  "removedFromPinned": "Removed from pinned",
   "titleAbout": "About",
   "titleAppear": "Appearance",
   "titleCrypto": "Crypto",
@@ -23,5 +23,6 @@
   "titleLastUpdate": "Last update",
   "titleLightMode": "Light Mode",
   "titlePinned": "Pinned",
-  "titleSettings": "Settings"
+  "titleSettings": "Settings",
+  "titleVersion": "Version"
 }

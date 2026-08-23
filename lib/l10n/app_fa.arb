@@ -1,17 +1,17 @@
 {
   "@@locale": "fa",
+  "addedToPinned": "به پین‌شده‌ها اضافه شد",
+  "alreadyPinned": "این مورد قبلاً پین شده است",
   "appName": "قیمتو!!",
   "appearDark": "تیره",
   "appearLight": "روشن",
   "appearSystem": "سیستم",
-  "addedToPinned": "به پین‌شده‌ها اضافه شد",
-  "alreadyPinned": "این مورد قبلاً پین شده است",
   "cancel": "لغو",
-  "emptyPinned": "هنوز چیزی پین نشده است",
-  "removedFromPinned": "از پین‌شده‌ها حذف شد",
+  "emptyPinned": "چیزی پین نشده",
   "remove": "حذف",
   "removePinMessage": "این مورد از فهرست پین‌شده‌های شما حذف می‌شود.",
   "removePinTitle": "حذف از پین‌شده‌ها؟",
+  "removedFromPinned": "از پین‌شده‌ها حذف شد",
   "titleAbout": "درباره برنامه",
   "titleAppear": "ظاهر",
   "titleCrypto": "رمزارز",
@@ -22,6 +22,7 @@
   "titleLang": "زبان",
   "titleLastUpdate": "آخرین به‌روزرسانی",
   "titleLightMode": "حالت روز",
-  "titlePinned": "پین شده ها",
-  "titleSettings": "تنظیمات"
+  "titlePinned": "پین‌شده‌ها",
+  "titleSettings": "تنظیمات",
+  "titleVersion": "نسخه"
 }

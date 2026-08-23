@@ -26,17 +26,20 @@ void main() async {
 }
 
 class GheymatoApp extends StatelessWidget {
-  GheymatoApp({super.key, this.initialMarket});
+  const GheymatoApp({super.key, this.initialMarket});
 
   final MarketData? initialMarket;
-
-  final bool isLangEn = settingsNotifier.value.locale.languageCode == 'en';
 
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder(
       valueListenable: settingsNotifier,
       builder: (_, settings, _) {
+        // Compute the language flag from the current settings snapshot so
+        // that the font family updates whenever the locale changes. Using a
+        // widget-level field here would freeze the value at construction
+        // time and prevent the font from switching at runtime.
+        final bool isLangEn = settings.locale.languageCode == 'en';
         return MaterialApp(
           title: 'Gheymato',
           localizationsDelegates: [

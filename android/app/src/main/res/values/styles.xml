@@ -15,4 +15,13 @@
     <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowBackground">?android:colorBackground</item>
     </style>
+    <!-- Theme for the price picker / widget editor (PriceWidgetConfigureActivity).
+         No title bar, so nothing overlaps the picker's own header, and the
+         window background matches the picker's own background color (no
+         flash of a differently-colored surface while it inflates). -->
+    <style name="WidgetPickerTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@color/widget_picker_background</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
 </resources>

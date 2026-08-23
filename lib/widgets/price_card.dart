@@ -46,14 +46,14 @@ class PriceCard extends StatelessWidget {
     final formattedPrice = NumberFormatter.formatPrice(price);
 
     // Adjust sizing if this is for a widget
-    final nameFontSize = isWidget ? 12.0 : 17.0;
+    final nameFontSize = isWidget ? 12.0 : 16.0;
     final symbolFontSize = isWidget ? 9.0 : 11.0;
-    final changeValueFontSize = isWidget ? 10.0 : 13.0;
-    final priceFontSize = isWidget ? 19.0 : 28.0;
+    final changeValueFontSize = isWidget ? 10.0 : 12.0;
+    final priceFontSize = isWidget ? 19.0 : 26.0;
     final iconSize = isWidget ? 32.0 : 43.0;
     final iconWidth = isWidget ? 26.0 : 35.0;
     final iconHeight = isWidget ? 26.0 : 35.0;
-    final padding = isWidget ? 15.0 : 16.0;
+    final padding = isWidget ? 15.0 : 12.0;
     final nameMaxLines = isWidget ? 2 : 2;
 
     final backColor = isWidget
@@ -124,7 +124,7 @@ class PriceCard extends StatelessWidget {
                     ),
                   ),
                   SizedBox(width: isWidget ? 4 : 8),
-                  _getIconForSymbol(
+                  PriceCard.iconForSymbol(
                     symbol,
                     theme,
                     size: iconSize,
@@ -267,7 +267,7 @@ class PriceCard extends StatelessWidget {
   //   }
   // }
 
-  Widget _getIconForSymbol(
+  static Widget iconForSymbol(
     String symbol,
     ThemeData theme, {
     double? size,

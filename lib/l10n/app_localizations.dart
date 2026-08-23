@@ -95,6 +95,18 @@ abstract class AppLocalizations {
     Locale('fa')
   ];
 
+  /// No description provided for @addedToPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to pinned'**
+  String get addedToPinned;
+
+  /// No description provided for @alreadyPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Already pinned'**
+  String get alreadyPinned;
+
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
@@ -119,18 +131,6 @@ abstract class AppLocalizations {
   /// **'System'**
   String get appearSystem;
 
-  /// No description provided for @addedToPinned.
-  ///
-  /// In en, this message translates to:
-  /// **'Added to pinned'**
-  String get addedToPinned;
-
-  /// No description provided for @alreadyPinned.
-  ///
-  /// In en, this message translates to:
-  /// **'Already pinned'**
-  String get alreadyPinned;
-
   /// No description provided for @cancel.
   ///
   /// In en, this message translates to:
@@ -142,12 +142,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing pinned yet'**
   String get emptyPinned;
-
-  /// No description provided for @removedFromPinned.
-  ///
-  /// In en, this message translates to:
-  /// **'Removed from pinned'**
-  String get removedFromPinned;
 
   /// No description provided for @remove.
   ///
@@ -166,6 +160,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove from pinned?'**
   String get removePinTitle;
+
+  /// No description provided for @removedFromPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from pinned'**
+  String get removedFromPinned;
 
   /// No description provided for @titleAbout.
   ///
@@ -238,6 +238,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get titleSettings;
+
+  /// No description provided for @titleVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get titleVersion;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

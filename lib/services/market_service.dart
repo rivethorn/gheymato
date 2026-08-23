@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '/models/market_data.dart';
+import '/services/widget_service.dart';
 import '/settings.dart';
 
 class MarketService {
@@ -25,6 +26,8 @@ class MarketService {
         // Persist the payload so the next app start can show these prices
         // instantly while fresh data is fetched in the background.
         await _cacheMarketData(response.body);
+        // Push the payload to the Android home-screen widgets.
+        await WidgetService.pushMarketData(response.body);
         return parseMarketData(response.body);
       } else {
         throw Exception("not 200 res");

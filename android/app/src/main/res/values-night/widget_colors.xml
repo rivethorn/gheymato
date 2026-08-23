@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark-mode variants for the home-screen widgets (system dark mode). -->
+<resources>
+    <color name="widget_card_background">#2B2930</color>
+    <color name="widget_picker_background">#141218</color>
+    <color name="widget_text_primary">#FFE6E1E5</color>
+    <color name="widget_text_secondary">#FF938F99</color>
+    <color name="widget_change_up">#FFF44336</color>
+    <color name="widget_change_down">#FF4CAF50</color>
+</resources>

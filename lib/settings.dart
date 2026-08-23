@@ -1,6 +1,6 @@
 import 'package:gheymato/widgets/dropdown.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '/l10n/app_localizations.dart';
@@ -235,114 +235,28 @@ class SettingsModal extends StatelessWidget {
                     ),
                   ),
                 ),
-                ListTile(
-                  leading: Icon(
-                    Icons.widgets_outlined,
-                    color: theme.colorScheme.primary,
-                  ),
-                  title: const Text(
-                    'مدیریت ویجت',
-                    style: TextStyle(fontFamily: 'Ravi'),
-                  ),
-                  onTap: () {
-                    showDialog(
-                      context: context,
-                      builder: (context) => AlertDialog(
-                        title: const Text(
-                          'ویجت ها',
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        content: const Text(
-                          'برای اضافه کردن ویجت به صفحه اصلی، کارت مورد نظر خود را چند لحظه نگه دارید.',
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.pop(context),
-                            child: const Text('بستن'),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-                const Divider(),
-                GestureDetector(
-                  onTap: () {
-                    showAboutDialog(
-                      context: context,
-                      applicationName: AppLocalizations.of(context)!.appName,
-                      applicationVersion: "1.3.8-beta",
-                      applicationIcon: Image.asset(
-                        "assets/iconew.png",
-                        scale: 14,
-                      ),
-                    );
-                  },
-                  child: ListTile(
-                    leading: Icon(
-                      LucideIcons.info,
-                      color: theme.colorScheme.primary,
-                    ),
-                    title: Text(
-                      AppLocalizations.of(context)!.titleAbout,
-                      style: TextStyle(color: theme.colorScheme.onSurface),
-                    ),
-                    // subtitle: Text(
-                    //   "نسخه: 1.0.5-بتا",
-                    //   style: TextStyle(
-                    //     color: theme.colorScheme.onSurface.withOpacity(0.7),
-                    //   ),
-                    // ),
-                  ),
-                ),
                 const Spacer(),
-                // Column(
-                //   children: [
-                //     Row(
-                //       mainAxisAlignment: MainAxisAlignment.center,
-                //       children: [
-                //         Text(
-                //           "ساخته شده با ❤️ توسط",
-                //           style: TextStyle(
-                //             color: theme.colorScheme.onSurface.withOpacity(0.7),
-                //             fontFamily: "Ravi",
-                //           ),
-                //         ),
-                //         AdaptiveTheme.of(context).mode == AdaptiveThemeMode.dark
-                //             ? Image.asset(
-                //                 "assets/veezo-fatype-3.png",
-                //                 width: 100.rw,
-                //               )
-                //             : Image.asset(
-                //                 "assets/veezo-fatype-2.png",
-                //                 width: 100.rw,
-                //               ),
-                //       ],
-                //     ),
-                //     Row(
-                //       mainAxisAlignment: MainAxisAlignment.center,
-                //       children: [
-                //         Text(
-                //           "RaadFar ",
-                //           style: GoogleFonts.newsreader(
-                //             fontSize: 14.rt,
-                //             fontWeight: FontWeight.w800,
-                //             color: CupertinoColors.systemGrey,
-                //           ),
-                //         ),
-                //         Text(
-                //           "Special thanks to",
-                //           style: GoogleFonts.newsreader(
-                //             fontSize: 13.rt,
-                //             fontWeight: FontWeight.w500,
-                //             color: CupertinoColors.systemGrey,
-                //           ),
-                //         ),
-                //       ],
-                //     ),
-                //     15.verticalSpace,
-                //   ],
-                // ),
+                Column(
+                  spacing: 8,
+                  children: [
+                    Text(
+                      AppLocalizations.of(context)!.appName,
+                      style: TextStyle(
+                        fontWeight: .w900,
+                        fontFamily: GoogleFonts.lalezar().fontFamily,
+                        fontSize: 26,
+                      ),
+                    ),
+                    Row(
+                      mainAxisAlignment: .center,
+                      children: [
+                        Text(AppLocalizations.of(context)!.titleVersion),
+                        Text(" 1.0.0 "),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+                ),
               ],
             ),
           );

@@ -9,6 +9,12 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get addedToPinned => 'Added to pinned';
+
+  @override
+  String get alreadyPinned => 'Already pinned';
+
+  @override
   String get appName => 'Gheymato!!';
 
   @override
@@ -21,19 +27,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearSystem => 'System';
 
   @override
-  String get addedToPinned => 'Added to pinned';
-
-  @override
-  String get alreadyPinned => 'Already pinned';
-
-  @override
   String get cancel => 'Cancel';
 
   @override
   String get emptyPinned => 'Nothing pinned yet';
-
-  @override
-  String get removedFromPinned => 'Removed from pinned';
 
   @override
   String get remove => 'Remove';
@@ -43,6 +40,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get removePinTitle => 'Remove from pinned?';
+
+  @override
+  String get removedFromPinned => 'Removed from pinned';
 
   @override
   String get titleAbout => 'About';
@@ -79,4 +79,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get titleSettings => 'Settings';
+
+  @override
+  String get titleVersion => 'Version';
 }

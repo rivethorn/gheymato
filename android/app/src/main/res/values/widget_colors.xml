@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light-mode colors for the home-screen widgets. The widget follows the
+     SYSTEM dark/light setting via values-night/, regardless of in-app
+     theme preferences. -->
+<resources>
+    <color name="widget_card_background">#F3EFF7</color>
+    <color name="widget_picker_background">#FEF7FF</color>
+    <color name="widget_text_primary">#FF1D1B20</color>
+    <color name="widget_text_secondary">#FF79747E</color>
+    <color name="widget_change_up">#FFF44336</color>
+    <color name="widget_change_down">#FF4CAF50</color>
+</resources>

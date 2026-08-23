@@ -1,7 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Required for the API fetches in release builds (the Flutter tool
+         only injects this permission into debug builds). -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:label="Gheymato!!"
-        android:name="${applicationName}"
+        android:name=".GheymatoApplication"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"
@@ -23,6 +26,35 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- 2x2 home-screen price widget. -->
+        <receiver
+            android:name=".PriceWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.appwidget.action.APPWIDGET_DELETED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/price_widget_info" />
+        </receiver>
+        <!-- Price picker / editor. Declared as the provider's configure
+             activity so the launcher shows an "Edit price" entry in the
+             widget's long-press menu (and runs it during placement). It is
+             also safe against launchers that skip/abort configure flows:
+             finishing it with RESULT_OK without a selection still leaves a
+             working placeholder widget (see the empty-state handling in
+             PriceWidgetConfigureActivity). -->
+        <activity
+            android:name=".PriceWidgetConfigureActivity"
+            android:exported="true"
+            android:label="Edit price"
+            android:theme="@style/WidgetPickerTheme"
+            android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.
