@@ -1,0 +1,82 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'Gheymato!!';
+
+  @override
+  String get appearDark => 'Dark';
+
+  @override
+  String get appearLight => 'Light';
+
+  @override
+  String get appearSystem => 'System';
+
+  @override
+  String get addedToPinned => 'Added to pinned';
+
+  @override
+  String get alreadyPinned => 'Already pinned';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get emptyPinned => 'Nothing pinned yet';
+
+  @override
+  String get removedFromPinned => 'Removed from pinned';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get removePinMessage => 'This item will be removed from your pinned list.';
+
+  @override
+  String get removePinTitle => 'Remove from pinned?';
+
+  @override
+  String get titleAbout => 'About';
+
+  @override
+  String get titleAppear => 'Appearance';
+
+  @override
+  String get titleCrypto => 'Crypto';
+
+  @override
+  String get titleCurrency => 'Currency';
+
+  @override
+  String get titleDarkMode => 'Dark Mode';
+
+  @override
+  String get titleDefaultPage => 'Default page';
+
+  @override
+  String get titleGold => 'Gold';
+
+  @override
+  String get titleLang => 'Language';
+
+  @override
+  String get titleLastUpdate => 'Last update';
+
+  @override
+  String get titleLightMode => 'Light Mode';
+
+  @override
+  String get titlePinned => 'Pinned';
+
+  @override
+  String get titleSettings => 'Settings';
+}

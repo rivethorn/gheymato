@@ -1,0 +1,82 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Persian (`fa`).
+class AppLocalizationsFa extends AppLocalizations {
+  AppLocalizationsFa([String locale = 'fa']) : super(locale);
+
+  @override
+  String get appName => 'قیمتو!!';
+
+  @override
+  String get appearDark => 'تیره';
+
+  @override
+  String get appearLight => 'روشن';
+
+  @override
+  String get appearSystem => 'سیستم';
+
+  @override
+  String get addedToPinned => 'به پین‌شده‌ها اضافه شد';
+
+  @override
+  String get alreadyPinned => 'این مورد قبلاً پین شده است';
+
+  @override
+  String get cancel => 'لغو';
+
+  @override
+  String get emptyPinned => 'هنوز چیزی پین نشده است';
+
+  @override
+  String get removedFromPinned => 'از پین‌شده‌ها حذف شد';
+
+  @override
+  String get remove => 'حذف';
+
+  @override
+  String get removePinMessage => 'این مورد از فهرست پین‌شده‌های شما حذف می‌شود.';
+
+  @override
+  String get removePinTitle => 'حذف از پین‌شده‌ها؟';
+
+  @override
+  String get titleAbout => 'درباره برنامه';
+
+  @override
+  String get titleAppear => 'ظاهر';
+
+  @override
+  String get titleCrypto => 'رمزارز';
+
+  @override
+  String get titleCurrency => 'ارز';
+
+  @override
+  String get titleDarkMode => 'حالت شب';
+
+  @override
+  String get titleDefaultPage => 'صفحه پیش‌فرض';
+
+  @override
+  String get titleGold => 'طلا';
+
+  @override
+  String get titleLang => 'زبان';
+
+  @override
+  String get titleLastUpdate => 'آخرین به‌روزرسانی';
+
+  @override
+  String get titleLightMode => 'حالت روز';
+
+  @override
+  String get titlePinned => 'پین شده ها';
+
+  @override
+  String get titleSettings => 'تنظیمات';
+}
