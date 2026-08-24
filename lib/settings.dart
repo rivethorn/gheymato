@@ -171,28 +171,28 @@ class SettingsModal extends StatelessWidget {
                     ),
                   ),
                 ),
-                ListTile(
-                  leading: Icon(
-                    Icons.language,
-                    color: theme.colorScheme.primary,
-                  ),
-                  title: Text(AppLocalizations.of(context)!.titleLang),
-                  trailing: SizedBox(
-                    width: 150,
-                    child: CustomDropdownButton(
-                      value: currentSettings.locale.languageCode,
-                      items: [
-                        DropdownMenuItem(value: 'en', child: Text('English')),
-                        DropdownMenuItem(value: 'fa', child: Text('فارسی')),
-                      ],
-                      onChanged: (value) {
-                        settingsNotifier.value = currentSettings.copyWith(
-                          locale: Locale(value),
-                        );
-                      },
-                    ),
-                  ),
-                ),
+                // ListTile(
+                //   leading: Icon(
+                //     Icons.language,
+                //     color: theme.colorScheme.primary,
+                //   ),
+                //   title: Text(AppLocalizations.of(context)!.titleLang),
+                //   trailing: SizedBox(
+                //     width: 150,
+                //     child: CustomDropdownButton(
+                //       value: currentSettings.locale.languageCode,
+                //       items: [
+                //         DropdownMenuItem(value: 'en', child: Text('English')),
+                //         DropdownMenuItem(value: 'fa', child: Text('فارسی')),
+                //       ],
+                //       onChanged: (value) {
+                //         settingsNotifier.value = currentSettings.copyWith(
+                //           locale: Locale(value),
+                //         );
+                //       },
+                //     ),
+                //   ),
+                // ),
                 ListTile(
                   leading: Icon(
                     Icons.home_outlined,
@@ -239,19 +239,26 @@ class SettingsModal extends StatelessWidget {
                 Column(
                   spacing: 8,
                   children: [
-                    Text(
-                      AppLocalizations.of(context)!.appName,
-                      style: TextStyle(
-                        fontWeight: .w900,
-                        fontFamily: GoogleFonts.lalezar().fontFamily,
-                        fontSize: 26,
-                      ),
+                    Row(
+                      mainAxisAlignment: .center,
+                      spacing: 6,
+                      children: [
+                        Text(
+                          AppLocalizations.of(context)!.appName,
+                          style: TextStyle(
+                            fontWeight: .w900,
+                            fontFamily: GoogleFonts.lalezar().fontFamily,
+                            fontSize: 26,
+                          ),
+                        ),
+                        Text(AppLocalizations.of(context)!.motto),
+                      ],
                     ),
                     Row(
                       mainAxisAlignment: .center,
                       children: [
-                        Text(AppLocalizations.of(context)!.titleVersion),
-                        Text(" 1.0.0 "),
+                        Text("${AppLocalizations.of(context)!.titleVersion}:"),
+                        Text(" 1.0.0-بتا ", textDirection: .ltr),
                       ],
                     ),
                     const SizedBox(height: 16),
@@ -270,8 +277,3 @@ void toggleTheme(AppSettings current) {
   final isDark = current.themeMode == ThemeMode.dark;
   settingsNotifier.value = current.copyWith(themeMode: isDark ? .light : .dark);
 }
-
-// void toggleLang() {
-//   final isFa = langNotifier.value == Locale('fa');
-//   langNotifier.value
-// }

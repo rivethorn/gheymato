@@ -46,6 +46,11 @@ class PriceWidgetProvider : AppWidgetProvider() {
         const val PREFS_NAME = "price_widget_prefs"
         const val MARKET_DATA_KEY = "market_data"
 
+        // requestCode offset used by the pencil's edit PendingIntent so it
+        // never collides with the main-body launch PendingIntent (which uses
+        // the raw appWidgetId as its requestCode).
+        const val EDIT_CODE_OFFSET = 0x100000
+
         fun symbolKey(appWidgetId: Int) = "symbol_$appWidgetId"
 
         /**
@@ -142,22 +147,38 @@ class PriceWidgetProvider : AppWidgetProvider() {
             val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             val views = RemoteViews(context.packageName, R.layout.price_widget)
 
-            // Tapping the widget opens the app itself. Editing which price is
-            // shown lives behind the launcher's long-press menu instead: the
-            // configure activity declared on this provider ("Edit price") is
-            // launched by the launcher when the user holds the widget, and
-            // long-press on a placed widget is reserved by the system anyway.
-            val launchIntent = context.packageManager.getLaunchIntentForPackage(
-                context.packageName,
-            ) ?: Intent(context, MainActivity::class.java)
+            // Tapping the widget body opens the app. Editing which price the
+            // widget shows is done via the dedicated pencil button
+            // (R.id.widget_edit) wired below, which launches the configure
+            // activity directly. This in-widget affordance is the reliable
+            // way to edit on ALL Android versions: the native long-press
+            // context menu only shows "Remove" for most third-party widgets,
+            // even when a configure activity is declared.
             val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             } else {
                 PendingIntent.FLAG_UPDATE_CURRENT
             }
+
+            // Launch intent: opens the app when the widget body is tapped.
+            val launchIntent = context.packageManager.getLaunchIntentForPackage(
+                context.packageName,
+            ) ?: Intent(context, MainActivity::class.java)
             views.setOnClickPendingIntent(
                 R.id.widget_root,
                 PendingIntent.getActivity(context, appWidgetId, launchIntent, flags),
+            )
+
+            // Edit intent: opens the configure activity (same editor used at
+            // placement time) for THIS widget instance. A distinct requestCode
+            // keeps it from colliding with the launch PendingIntent above.
+            val editIntent = Intent(context, PriceWidgetConfigureActivity::class.java).apply {
+                action = AppWidgetManager.ACTION_APPWIDGET_CONFIGURE
+                putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
+            }
+            views.setOnClickPendingIntent(
+                R.id.widget_edit,
+                PendingIntent.getActivity(context, appWidgetId + EDIT_CODE_OFFSET, editIntent, flags),
             )
 
             val symbol = prefs.getString(symbolKey(appWidgetId), null)
@@ -171,7 +192,7 @@ class PriceWidgetProvider : AppWidgetProvider() {
             when {
                 symbol == null || marketJson == null -> {
                     views.setTextViewText(R.id.widget_name, "Gheymato")
-                    views.setTextViewText(R.id.widget_symbol, "Hold widget to choose a price")
+                    views.setTextViewText(R.id.widget_symbol, "Tap the pencil to choose a price")
                     views.setTextViewText(R.id.widget_price, "--")
                     views.setTextViewText(R.id.widget_change, "")
                 }

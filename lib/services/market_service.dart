@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -6,6 +7,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '/models/market_data.dart';
 import '/services/widget_service.dart';
 import '/settings.dart';
+
+/// Thrown when the device has no usable network connection, so callers can
+/// react differently from generic API or parsing failures.
+class NoInternetException implements Exception {}
 
 class MarketService {
   static const String _apiUrl = 'https://curapi.vercel.app/api/data';
@@ -37,6 +42,12 @@ class MarketService {
       settingsNotifier.value = settingsNotifier.value.copyWith(
         isLoading: false,
       );
+      // Surface connectivity problems (no internet, DNS failure, ...) as a
+      // distinct exception so the UI can show a specific "no internet"
+      // message instead of a generic error.
+      if (e is SocketException || e is http.ClientException) {
+        throw NoInternetException();
+      }
       throw Exception(e.toString());
     }
   }

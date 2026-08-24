@@ -7,4 +7,9 @@
     <color name="widget_text_secondary">#FF938F99</color>
     <color name="widget_change_up">#FFF44336</color>
     <color name="widget_change_down">#FF4CAF50</color>
+    <color name="widget_edit_icon">#FF9E9E9E</color>
+    <!-- Search field surface inside the picker: darker than the page
+         background so the input reads as a raised field in Dark mode. -->
+    <color name="widget_picker_surface">#FF2B2930</color>
+    <color name="widget_picker_outline">#FF47464F</color>
 </resources>

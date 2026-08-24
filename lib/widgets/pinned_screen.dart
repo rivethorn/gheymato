@@ -80,93 +80,97 @@ class _PinnedScreenState extends State<PinnedScreen> {
       );
     }
 
-    return SmartRefresher(
-      controller: _refreshController,
-      onRefresh: _onRefresh,
-      header: header,
-      child: ValueListenableBuilder<Set<String>>(
-        valueListenable: pinnedStore,
-        builder: (context, pinnedKeys, _) {
-          final cards = <Widget>[];
+    // NOTE: SmartRefresher must sit INSIDE this builder with the GridView as
+    // its direct child. pull_to_refresh only injects its header sliver into
+    // the scroll view when its direct child is a ScrollView - wrapping the
+    // refresher around the ValueListenableBuilder instead makes the package
+    // create its own outer CustomScrollView, and the inner grid then swallows
+    // the drag gesture so the header never appears.
+    return ValueListenableBuilder<Set<String>>(
+      valueListenable: pinnedStore,
+      builder: (context, pinnedKeys, _) {
+        final cards = <Widget>[];
 
-          for (final item in data.currency) {
-            final pinKey = 'currency:${item.symbol}';
-            if (!pinnedKeys.contains(pinKey)) continue;
-            final langIsEn =
-                settingsNotifier.value.locale.languageCode == 'en';
-            final formattedChangeValue = item.changeValue == 0
-                ? '0'
-                : NumberFormatter.formatPrice(item.changeValue);
-            cards.add(
-              PriceCard(
+        for (final item in data.currency) {
+          final pinKey = 'currency:${item.symbol}';
+          if (!pinnedKeys.contains(pinKey)) continue;
+          final langIsEn = settingsNotifier.value.locale.languageCode == 'en';
+          final formattedChangeValue = item.changeValue == 0
+              ? '0'
+              : NumberFormatter.formatPrice(item.changeValue);
+          cards.add(
+            PriceCard(
+              name: langIsEn ? item.nameEn : item.name,
+              symbol: item.symbol,
+              price: item.price.toString(),
+              changePercent: item.changePercent,
+              changeValue: formattedChangeValue,
+              unit: item.unit,
+              useSplineSansForName: true,
+              onLongPress: () => confirmUnpin(
+                context,
+                pinKey,
                 name: langIsEn ? item.nameEn : item.name,
-                symbol: item.symbol,
-                price: item.price.toString(),
-                changePercent: item.changePercent,
-                changeValue: formattedChangeValue,
-                unit: item.unit,
-                useSplineSansForName: true,
-                onLongPress: () => confirmUnpin(
-                  context,
-                  pinKey,
-                  name: langIsEn ? item.nameEn : item.name,
-                ),
               ),
-            );
-          }
+            ),
+          );
+        }
 
-          for (final item in data.gold) {
-            final pinKey = 'gold:${item.symbol}';
-            if (!pinnedKeys.contains(pinKey)) continue;
-            final langIsEn =
-                settingsNotifier.value.locale.languageCode == 'en';
-            final formattedChangeValue = item.changeValue == 0
-                ? '0'
-                : NumberFormatter.formatPrice(item.changeValue);
-            cards.add(
-              PriceCard(
+        for (final item in data.gold) {
+          final pinKey = 'gold:${item.symbol}';
+          if (!pinnedKeys.contains(pinKey)) continue;
+          final langIsEn = settingsNotifier.value.locale.languageCode == 'en';
+          final formattedChangeValue = item.changeValue == 0
+              ? '0'
+              : NumberFormatter.formatPrice(item.changeValue);
+          cards.add(
+            PriceCard(
+              name: langIsEn ? item.nameEn : item.name,
+              symbol: item.symbol,
+              price: item.price.toString(),
+              changePercent: item.changePercent,
+              changeValue: formattedChangeValue,
+              unit: item.unit,
+              useSplineSansForName: true,
+              onLongPress: () => confirmUnpin(
+                context,
+                pinKey,
                 name: langIsEn ? item.nameEn : item.name,
-                symbol: item.symbol,
-                price: item.price.toString(),
-                changePercent: item.changePercent,
-                changeValue: formattedChangeValue,
-                unit: item.unit,
-                useSplineSansForName: true,
-                onLongPress: () => confirmUnpin(
-                  context,
-                  pinKey,
-                  name: langIsEn ? item.nameEn : item.name,
-                ),
               ),
-            );
-          }
+            ),
+          );
+        }
 
-          for (final item in data.cryptocurrency) {
-            final pinKey = 'crypto:${item.symbol}';
-            if (!pinnedKeys.contains(pinKey)) continue;
-            final langIsEn =
-                settingsNotifier.value.locale.languageCode == 'en';
-            cards.add(
-              PriceCard(
+        for (final item in data.cryptocurrency) {
+          final pinKey = 'crypto:${item.symbol}';
+          if (!pinnedKeys.contains(pinKey)) continue;
+          final langIsEn = settingsNotifier.value.locale.languageCode == 'en';
+          cards.add(
+            PriceCard(
+              name: langIsEn ? item.nameEn : item.name,
+              symbol: item.symbol,
+              price: item.price.toString(),
+              changePercent: item.changePercent,
+              changeValue:
+                  '${NumberFormatter.formatPrice(item.changePercent)}%',
+              unit: item.unit,
+              useSplineSansForName: true,
+              onLongPress: () => confirmUnpin(
+                context,
+                pinKey,
                 name: langIsEn ? item.nameEn : item.name,
-                symbol: item.symbol,
-                price: item.price.toString(),
-                changePercent: item.changePercent,
-                changeValue:
-                    '${NumberFormatter.formatPrice(item.changePercent)}%',
-                unit: item.unit,
-                useSplineSansForName: true,
-                onLongPress: () => confirmUnpin(
-                  context,
-                  pinKey,
-                  name: langIsEn ? item.nameEn : item.name,
-                ),
               ),
-            );
-          }
+            ),
+          );
+        }
 
-          if (cards.isEmpty) {
-            return Center(
+        if (cards.isEmpty) {
+          // Wrap the empty placeholder in SmartRefresher as well so the pull
+          // gesture still works when nothing is pinned - pull_to_refresh
+          // auto-wraps non-scrollable children in a refreshable scroll view.
+          return LayoutBuilder(
+            builder: (context, constraints) => SizedBox(
+              height: constraints.maxHeight,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -179,10 +183,15 @@ class _PinnedScreenState extends State<PinnedScreen> {
                   Text(AppLocalizations.of(context)!.emptyPinned),
                 ],
               ),
-            );
-          }
+            ),
+          );
+        }
 
-          return GridView.builder(
+        return SmartRefresher(
+          controller: _refreshController,
+          onRefresh: _onRefresh,
+          header: header,
+          child: GridView.builder(
             padding: EdgeInsets.all(16),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
@@ -192,9 +201,9 @@ class _PinnedScreenState extends State<PinnedScreen> {
             ),
             itemCount: cards.length,
             itemBuilder: (context, index) => cards[index],
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }

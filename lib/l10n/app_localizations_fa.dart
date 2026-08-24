@@ -15,7 +15,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get alreadyPinned => 'این مورد قبلاً پین شده است';
 
   @override
-  String get appName => 'قیمتو!!';
+  String get appName => 'قیمتو';
 
   @override
   String get appearDark => 'تیره';
@@ -30,7 +30,25 @@ class AppLocalizationsFa extends AppLocalizations {
   String get cancel => 'لغو';
 
   @override
-  String get emptyPinned => 'چیزی پین نشده';
+  String get emptyPinned => 'هنوز چیزی پین نشده';
+
+  @override
+  String get motto => 'چک کردی؟';
+
+  @override
+  String get noInternetMessage => 'لطفاً اتصال اینترنت رو بررسی کنید و دوباره تلاش کنید.';
+
+  @override
+  String get noInternetTitle => 'اتصال اینترنت برقرار نیست';
+
+  @override
+  String get ok => 'باشه';
+
+  @override
+  String get refreshFailedMessage => 'مشکلی پیش اومده و نتونستیم اطلاعات رو به‌روزرسانی کنیم.';
+
+  @override
+  String get refreshFailedTitle => 'به‌روزرسانی ناموفق بود';
 
   @override
   String get remove => 'حذف';

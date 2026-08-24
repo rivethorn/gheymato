@@ -19,7 +19,7 @@ class CustomDropdownButton<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
+      color: Theme.of(context).buttonTheme.colorScheme!.onSecondary,
       shape: RoundedRectangleBorder(borderRadius: .circular(10)),
       child: DropdownButton<T>(
         value: value,
@@ -27,6 +27,7 @@ class CustomDropdownButton<T> extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12),
         underline: Container(),
         borderRadius: .circular(10),
+        dropdownColor: Theme.of(context).buttonTheme.colorScheme!.onSecondary,
         items: items,
         onChanged: onChanged == null
             ? null

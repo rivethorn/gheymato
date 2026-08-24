@@ -10,11 +10,7 @@ import '/widgets/price_card.dart';
 // import '../services/widget_service.dart';
 
 class CryptoScreen extends StatefulWidget {
-  const CryptoScreen({
-    super.key,
-    required this.data,
-    required this.onRefresh,
-  });
+  const CryptoScreen({super.key, required this.data, required this.onRefresh});
 
   final MarketData? data;
 

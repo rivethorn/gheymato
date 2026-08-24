@@ -64,23 +64,54 @@
         android:layout_weight="1"
         android:orientation="vertical" />
 
-    <TextView
-        android:id="@+id/widget_change"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        android:textColor="@color/widget_text_secondary"
-        android:maxLines="1"
-        android:text="" />
-
-    <TextView
-        android:id="@+id/widget_price"
+    <!-- Bottom row: price text on the left, edit pencil pinned to the
+         bottom-right corner. -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:textColor="@color/widget_text_primary"
-        android:maxLines="1"
-        android:text="--" />
+        android:orientation="horizontal"
+        android:gravity="bottom|center_vertical">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/widget_change"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/widget_text_secondary"
+                android:maxLines="1"
+                android:text="" />
+
+            <TextView
+                android:id="@+id/widget_price"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="@color/widget_text_primary"
+                android:maxLines="1"
+                android:text="--" />
+        </LinearLayout>
+
+        <!-- In-widget edit (pencil) affordance. Tapping this opens the
+             configure activity so the user can change which price the widget
+             shows. This is the reliable edit path on ALL Android versions:
+             the native long-press context menu only offers "Remove" for
+             most third-party widgets, even when a configure activity is
+             declared. The pencil's click PendingIntent is set in
+             PriceWidgetProvider.renderWidget (R.id.widget_edit). -->
+        <ImageView
+            android:id="@+id/widget_edit"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_marginStart="8dp"
+            android:contentDescription="Edit price"
+            android:src="@drawable/ic_edit" />
+    </LinearLayout>
 </LinearLayout>

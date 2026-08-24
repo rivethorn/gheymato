@@ -110,7 +110,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'Gheymato!!'**
+  /// **'Gheymato'**
   String get appName;
 
   /// No description provided for @appearDark.
@@ -142,6 +142,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing pinned yet'**
   String get emptyPinned;
+
+  /// No description provided for @motto.
+  ///
+  /// In en, this message translates to:
+  /// **'check kardi?'**
+  String get motto;
+
+  /// No description provided for @noInternetMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your internet connection and try again.'**
+  String get noInternetMessage;
+
+  /// No description provided for @noInternetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get noInternetTitle;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @refreshFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Something has gone wrong and we weren\'t able to refresh the data.'**
+  String get refreshFailedMessage;
+
+  /// No description provided for @refreshFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh failed'**
+  String get refreshFailedTitle;
 
   /// No description provided for @remove.
   ///

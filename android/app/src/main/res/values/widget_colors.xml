@@ -9,4 +9,9 @@
     <color name="widget_text_secondary">#FF79747E</color>
     <color name="widget_change_up">#FFF44336</color>
     <color name="widget_change_down">#FF4CAF50</color>
+    <color name="widget_edit_icon">#FF9E9E9E</color>
+    <!-- Search field surface + outline on the price picker, adapted to
+         system dark/light mode. -->
+    <color name="widget_picker_surface">#FFFFFFFF</color>
+    <color name="widget_picker_outline">#FFE0DEE7</color>
 </resources>

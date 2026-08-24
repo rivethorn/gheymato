@@ -3,7 +3,7 @@
          only injects this permission into debug builds). -->
     <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="Gheymato!!"
+        android:label="قیمتو"
         android:name=".GheymatoApplication"
         android:icon="@mipmap/ic_launcher">
         <activity
@@ -41,12 +41,14 @@
                 android:resource="@xml/price_widget_info" />
         </receiver>
         <!-- Price picker / editor. Declared as the provider's configure
-             activity so the launcher shows an "Edit price" entry in the
-             widget's long-press menu (and runs it during placement). It is
-             also safe against launchers that skip/abort configure flows:
-             finishing it with RESULT_OK without a selection still leaves a
-             working placeholder widget (see the empty-state handling in
-             PriceWidgetConfigureActivity). -->
+             activity so launchers run it at placement time, and it is also
+             launched directly by the pencil button on the widget itself
+             (works on every Android version). The native long-press context
+             menu usually only offers "Remove", so the pencil is the
+             primary edit path. It is also safe against launchers that
+             skip/abort configure flows: finishing it with RESULT_OK without a
+             selection still leaves a working placeholder widget (see the
+             empty-state handling in PriceWidgetConfigureActivity). -->
         <activity
             android:name=".PriceWidgetConfigureActivity"
             android:exported="true"

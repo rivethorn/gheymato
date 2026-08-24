@@ -15,7 +15,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get alreadyPinned => 'Already pinned';
 
   @override
-  String get appName => 'Gheymato!!';
+  String get appName => 'Gheymato';
 
   @override
   String get appearDark => 'Dark';
@@ -31,6 +31,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emptyPinned => 'Nothing pinned yet';
+
+  @override
+  String get motto => 'check kardi?';
+
+  @override
+  String get noInternetMessage => 'Please check your internet connection and try again.';
+
+  @override
+  String get noInternetTitle => 'No internet connection';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get refreshFailedMessage => 'Something has gone wrong and we weren\'t able to refresh the data.';
+
+  @override
+  String get refreshFailedTitle => 'Refresh failed';
 
   @override
   String get remove => 'Remove';

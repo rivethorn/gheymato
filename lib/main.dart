@@ -9,6 +9,7 @@ import 'l10n/app_localizations.dart';
 import 'services/pinned_service.dart';
 import 'widgets/crypto_screen.dart';
 import 'widgets/currency_screen.dart';
+import 'widgets/fade_through_tab_switcher.dart';
 import 'widgets/gold_screen.dart';
 import 'widgets/pinned_screen.dart';
 
@@ -41,7 +42,7 @@ class GheymatoApp extends StatelessWidget {
         // time and prevent the font from switching at runtime.
         final bool isLangEn = settings.locale.languageCode == 'en';
         return MaterialApp(
-          title: 'Gheymato',
+          title: 'قیمتو',
           localizationsDelegates: [
             AppLocalizations.delegate,
             ...GlobalMaterialLocalizations.delegates,
@@ -89,6 +90,15 @@ class _MyHomeState extends State<MyHome> {
   MarketData? market;
   DateTime? lastUpdated;
 
+  /// True when the latest refresh attempt failed while previously fetched
+  /// data is still on screen. The cached prices stay visible untouched, but
+  /// a warning indicator appears next to the last-update time in the app bar.
+  bool refreshFailed = false;
+
+  /// Guards against stacking multiple "no internet" dialogs when several
+  /// refresh attempts fail back to back.
+  bool _noInternetDialogOpen = false;
+
   Future<void> getData() async {
     try {
       final data = await MarketService().fetchMarketData();
@@ -96,12 +106,60 @@ class _MyHomeState extends State<MyHome> {
       setState(() {
         market = data;
         lastUpdated = DateTime.now();
+        refreshFailed = false;
       });
-    } catch (_) {
-      // isLoading was already set to false inside fetchMarketData, and the
-      // notifier assignment above already triggered a rebuild that shows
-      // the "no internet / retry" screen (data stays null).
+    } catch (e) {
+      // isLoading was already set to false inside fetchMarketData.
+      if (!mounted) return;
+
+      final isNoInternet = e is NoInternetException;
+
+      setState(() {
+        // Keep showing previously fetched data exactly as-is: do not clear
+        // it, do not bump the last-update time. Just flag the failure so
+        // the app bar can show a warning. Only when there is no data at
+        // all does the "no internet / retry" screen appear.
+        if (market != null) {
+          refreshFailed = true;
+        }
+      });
+
+      if (isNoInternet) {
+        _showNoInternetPopup();
+      }
     }
+  }
+
+  /// Pops up a localized dialog telling the user there is no internet
+  /// connection. Scheduled after the current frame so it is safe to call
+  /// even from a fetch that fails during the very first layout pass.
+  void _showNoInternetPopup() {
+    if (_noInternetDialogOpen) return;
+    _noInternetDialogOpen = true;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_noInternetDialogOpen) return;
+      showDialog<void>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          icon: Icon(
+            Icons.wifi_off,
+            color: Theme.of(dialogContext).colorScheme.error,
+            size: 48,
+          ),
+          title: Text(AppLocalizations.of(dialogContext)!.noInternetTitle),
+          content: Text(AppLocalizations.of(dialogContext)!.noInternetMessage),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(AppLocalizations.of(context)!.ok),
+            ),
+          ],
+        ),
+      ).whenComplete(() {
+        _noInternetDialogOpen = false;
+      });
+    });
   }
 
   @override
@@ -130,41 +188,76 @@ class _MyHomeState extends State<MyHome> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          AppLocalizations.of(context)!.appName,
-          style: TextStyle(
-            fontWeight: .w900,
-            fontFamily: GoogleFonts.lalezar().fontFamily,
-            fontSize: 26,
+        title: Tooltip(
+          message: AppLocalizations.of(context)!.motto,
+          child: Text(
+            AppLocalizations.of(context)!.appName,
+            style: TextStyle(
+              fontWeight: .w900,
+              fontFamily: GoogleFonts.lalezar().fontFamily,
+              fontSize: 26,
+            ),
           ),
         ),
         actions: [
           if (lastUpdated != null)
             Center(
-              child: Tooltip(
-                message: AppLocalizations.of(context)!.titleLastUpdate,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // Icon(
-                    //   LucideIcons.clock,
-                    //   size: 16,
-                    //   color: Theme.of(
-                    //     context,
-                    //   ).colorScheme.onSurfaceVariant,
-                    // ),
-                    Text(AppLocalizations.of(context)!.titleLastUpdate),
-                    const SizedBox(width: 6),
-                    Text(
-                      MaterialLocalizations.of(
-                        context,
-                      ).formatTimeOfDay(TimeOfDay.fromDateTime(lastUpdated!)),
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // Icon(
+                  //   LucideIcons.clock,
+                  //   size: 16,
+                  //   color: Theme.of(
+                  //     context,
+                  //   ).colorScheme.onSurfaceVariant,
+                  // ),
+                  Text(AppLocalizations.of(context)!.titleLastUpdate),
+                  const SizedBox(width: 6),
+                  Text(
+                    MaterialLocalizations.of(context)
+                        .formatTimeOfDay(TimeOfDay.fromDateTime(lastUpdated!)),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
-                  ],
+                  ),
+                ],
+              ),
+            ),
+          if (refreshFailed)
+            Center(
+              child: IconButton(
+                tooltip: AppLocalizations.of(context)!.refreshFailedTitle,
+                onPressed: () {
+                  showDialog<void>(
+                    context: context,
+                    builder: (dialogContext) => AlertDialog(
+                      icon: Icon(
+                        Icons.warning_amber_rounded,
+                        color: Theme.of(dialogContext).colorScheme.error,
+                        size: 48,
+                      ),
+                      title: Text(
+                        AppLocalizations.of(dialogContext)!.refreshFailedTitle,
+                      ),
+                      content: Text(
+                        AppLocalizations.of(dialogContext)!
+                            .refreshFailedMessage,
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.of(dialogContext).pop(),
+                          child: Text(AppLocalizations.of(context)!.ok),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+                icon: Icon(
+                  Icons.warning_amber_rounded,
+                  size: 20,
+                  color: Theme.of(context).colorScheme.error,
                 ),
               ),
             ),
@@ -178,9 +271,10 @@ class _MyHomeState extends State<MyHome> {
                 ),
               );
             },
-            icon: Icon(Icons.settings),
+            icon: const Icon(Icons.settings),
           ),
         ],
+        forceMaterialTransparency: true,
       ),
       bottomNavigationBar: NavigationBar(
         elevation: 0.2,
@@ -209,7 +303,7 @@ class _MyHomeState extends State<MyHome> {
           ),
         ],
       ),
-      body: IndexedStack(
+      body: FadeThroughTabSwitcher(
         index: pageIndex.clamp(0, pages.length - 1),
         children: pages,
       ),
