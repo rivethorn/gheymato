@@ -1,9 +1,13 @@
+import 'package:flutter/services.dart';
+import 'package:gheymato/util/internet_access.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:myket_updater/myket_updater.dart';
 
 import 'models/market_data.dart';
 import 'services/market_service.dart';
+import 'services/version_service.dart';
 import 'settings.dart';
 import 'l10n/app_localizations.dart';
 import 'services/pinned_service.dart';
@@ -27,7 +31,7 @@ void main() async {
 }
 
 class GheymatoApp extends StatelessWidget {
-  const GheymatoApp({super.key, this.initialMarket});
+  const GheymatoApp({super.key, required this.initialMarket});
 
   final MarketData? initialMarket;
 
@@ -59,11 +63,13 @@ class GheymatoApp extends StatelessWidget {
             brightness: .light,
             colorScheme: .fromSeed(seedColor: Colors.blue, brightness: .light),
             fontFamily: isLangEn ? GoogleFonts.inter().fontFamily : "Ravi",
+            useMaterial3: true,
           ),
           darkTheme: ThemeData(
             brightness: .dark,
             colorScheme: .fromSeed(seedColor: Colors.blue, brightness: .dark),
             fontFamily: isLangEn ? GoogleFonts.inter().fontFamily : "Ravi",
+            useMaterial3: true,
           ),
           themeMode: settings.themeMode,
           home: MyHome(initialMarket: initialMarket),
@@ -74,7 +80,7 @@ class GheymatoApp extends StatelessWidget {
 }
 
 class MyHome extends StatefulWidget {
-  const MyHome({super.key, this.initialMarket});
+  const MyHome({super.key, required this.initialMarket});
 
   /// Prices restored from disk at startup, shown immediately while a
   /// background refresh fetches up-to-date data. Null on first launch.
@@ -85,6 +91,7 @@ class MyHome extends StatefulWidget {
 }
 
 class _MyHomeState extends State<MyHome> {
+  bool _isAppEnabled = true;
   int pageIndex = 0;
   int segIndex = 0;
   MarketData? market;
@@ -98,9 +105,42 @@ class _MyHomeState extends State<MyHome> {
   /// Guards against stacking multiple "no internet" dialogs when several
   /// refresh attempts fail back to back.
   bool _noInternetDialogOpen = false;
+  bool _hasInternet = true;
+
+  bool _isUpdateForce = false;
+  bool _hasUpdate = false;
+
+  Future<void> _checkForceUpdate() async {
+    _isUpdateForce = await VersionService().isUpdateForce();
+  }
+
+  Future<void> _checkForUpdate() async {
+    final result = await MyketUpdater.checkForUpdate();
+    if (result.isUpdateAvailable) {
+      _hasUpdate = true;
+    }
+  }
+
+  Future<void> _checkAppState() async {
+    _isAppEnabled = await EnableService().isAppEnable();
+  }
 
   Future<void> getData() async {
     try {
+      _hasInternet = await hasInternet();
+
+      if (!_hasInternet) {
+        _showNoInternetPopup();
+        setState(() {
+          refreshFailed = true;
+        });
+        return;
+      }
+
+      await _checkAppState();
+      await _checkForUpdate();
+      await _checkForceUpdate();
+
       final data = await MarketService().fetchMarketData();
       if (!mounted) return;
       setState(() {
@@ -112,8 +152,6 @@ class _MyHomeState extends State<MyHome> {
       // isLoading was already set to false inside fetchMarketData.
       if (!mounted) return;
 
-      final isNoInternet = e is NoInternetException;
-
       setState(() {
         // Keep showing previously fetched data exactly as-is: do not clear
         // it, do not bump the last-update time. Just flag the failure so
@@ -123,10 +161,6 @@ class _MyHomeState extends State<MyHome> {
           refreshFailed = true;
         }
       });
-
-      if (isNoInternet) {
-        _showNoInternetPopup();
-      }
     }
   }
 
@@ -147,7 +181,10 @@ class _MyHomeState extends State<MyHome> {
             color: Theme.of(dialogContext).colorScheme.error,
             size: 48,
           ),
-          title: Text(AppLocalizations.of(dialogContext)!.noInternetTitle),
+          title: Text(
+            AppLocalizations.of(dialogContext)!.noInternetTitle,
+            style: TextStyle(fontWeight: .bold),
+          ),
           content: Text(AppLocalizations.of(dialogContext)!.noInternetMessage),
           actions: [
             TextButton(
@@ -175,6 +212,33 @@ class _MyHomeState extends State<MyHome> {
     // case a stale value is stored on disk).
     pageIndex = settingsNotifier.value.defaultPageIndex.clamp(0, 3);
     getData();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_hasUpdate && !_isUpdateForce) _showUpdateDialog(context);
+    });
+  }
+
+  static void _showUpdateDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('به‌روزرسانی', style: TextStyle(fontWeight: .bold)),
+        content: const Text('نسخه جدیدی از برنامه به مایکت اومده.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('بعداً'),
+          ),
+          FilledButton(
+            onPressed: () async {
+              Navigator.pop(context);
+              await MyketUpdater.openMyketPage();
+            },
+            child: const Text('به‌روزرسانی'),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -186,18 +250,103 @@ class _MyHomeState extends State<MyHome> {
       PinnedScreen(data: market, onRefresh: getData),
     ];
 
+    if ((_hasUpdate && _isUpdateForce) ||
+        (_hasUpdate && !_isAppEnabled && !_isUpdateForce)) {
+      TextStyle msgStyle = TextStyle(fontSize: 16);
+
+      return Scaffold(
+        body: Column(
+          mainAxisAlignment: .center,
+          spacing: 8,
+          children: [
+            Icon(
+              Icons.update,
+              size: 36,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            const Text(
+              "به‌روزرسانی",
+              style: TextStyle(fontSize: 32, fontWeight: .bold),
+            ),
+            Row(
+              mainAxisAlignment: .center,
+              children: [
+                Text("این نسخه‌ی", style: msgStyle),
+                Text(" قیمتو ", style: msgStyle.copyWith(fontWeight: .bold)),
+                Text("قدیمی شده و دیگه کار نمی‌کنه.", style: msgStyle),
+              ],
+            ),
+            Text(
+              "برای استفاده از برنامه، لطفا برنامه رو به‌روزرسانی کنید.",
+              style: msgStyle,
+            ),
+            FilledButton(
+              onPressed: () async {
+                await MyketUpdater.openMyketPage();
+              },
+              style: ButtonStyle(elevation: .all(4)),
+              child: Text("به‌روزرسانی", style: TextStyle(fontWeight: .bold)),
+            ),
+          ],
+        ),
+      );
+    }
+
+    if ((!_isAppEnabled && !_isUpdateForce) || !_isAppEnabled) {
+      TextStyle msgStyle = TextStyle(fontSize: 20);
+
+      return Scaffold(
+        body: Column(
+          mainAxisAlignment: .center,
+          spacing: 8,
+          children: [
+            Icon(
+              Icons.warning,
+              size: 48,
+              color: Theme.of(context).colorScheme.error,
+            ),
+            Padding(
+              padding: const .all(8.0),
+              child: Text(
+                "متاسفانه برنامه فعلا غیرفعال شده، امیدواریم بتونیم زود برگردیم",
+                style: msgStyle,
+                textAlign: .center,
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                SystemNavigator.pop();
+              },
+              child: Text("خروج", style: TextStyle(fontWeight: .bold)),
+            ),
+          ],
+        ),
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
-        title: Tooltip(
-          message: AppLocalizations.of(context)!.motto,
-          child: Text(
-            AppLocalizations.of(context)!.appName,
-            style: TextStyle(
-              fontWeight: .w900,
-              fontFamily: GoogleFonts.lalezar().fontFamily,
-              fontSize: 26,
+        title: Row(
+          children: [
+            Tooltip(
+              message: AppLocalizations.of(context)!.motto,
+              child: Text(
+                AppLocalizations.of(context)!.appName,
+                style: TextStyle(
+                  fontWeight: .w900,
+                  fontFamily: GoogleFonts.lalezar().fontFamily,
+                  fontSize: 26,
+                ),
+              ),
             ),
-          ),
+            if (_hasUpdate)
+              IconButton(
+                onPressed: () {
+                  _showUpdateDialog(context);
+                },
+                icon: Icon(Icons.update),
+              ),
+          ],
         ),
         actions: [
           if (lastUpdated != null)
@@ -277,7 +426,7 @@ class _MyHomeState extends State<MyHome> {
         forceMaterialTransparency: true,
       ),
       bottomNavigationBar: NavigationBar(
-        elevation: 0.2,
+        backgroundColor: Theme.of(context).colorScheme.surfaceContainerLow,
         selectedIndex: pageIndex,
         onDestinationSelected: (index) {
           setState(() {

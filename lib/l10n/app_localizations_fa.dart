@@ -45,7 +45,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get ok => 'باشه';
 
   @override
-  String get refreshFailedMessage => 'مشکلی پیش اومده و نتونستیم اطلاعات رو به‌روزرسانی کنیم.';
+  String get refreshFailedMessage => 'ممکنه قیمتا به‌روز نباشن';
 
   @override
   String get refreshFailedTitle => 'به‌روزرسانی ناموفق بود';

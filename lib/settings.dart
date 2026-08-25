@@ -1,9 +1,9 @@
-import 'package:gheymato/widgets/dropdown.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '/l10n/app_localizations.dart';
+import 'l10n/app_localizations.dart';
+import 'widgets/dropdown.dart';
 
 class AppSettings {
   ThemeMode themeMode;
@@ -258,7 +258,7 @@ class SettingsModal extends StatelessWidget {
                       mainAxisAlignment: .center,
                       children: [
                         Text("${AppLocalizations.of(context)!.titleVersion}:"),
-                        Text(" 1.0.0-بتا ", textDirection: .ltr),
+                        Text(" 0.9.0-بتا ", textDirection: .ltr),
                       ],
                     ),
                     const SizedBox(height: 16),

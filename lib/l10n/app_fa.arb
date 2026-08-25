@@ -12,7 +12,7 @@
   "noInternetMessage": "لطفاً اتصال اینترنت رو بررسی کنید و دوباره تلاش کنید.",
   "noInternetTitle": "اتصال اینترنت برقرار نیست",
   "ok": "باشه",
-  "refreshFailedMessage": "مشکلی پیش اومده و نتونستیم اطلاعات رو به‌روزرسانی کنیم.",
+  "refreshFailedMessage": "ممکنه قیمتا به‌روز نباشن",
   "refreshFailedTitle": "به‌روزرسانی ناموفق بود",
   "remove": "حذف",
   "removePinMessage": "این مورد از فهرست پین‌شده‌های شما حذف می‌شود.",

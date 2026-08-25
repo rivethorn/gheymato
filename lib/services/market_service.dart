@@ -46,7 +46,7 @@ class MarketService {
       // distinct exception so the UI can show a specific "no internet"
       // message instead of a generic error.
       if (e is SocketException || e is http.ClientException) {
-        throw NoInternetException();
+        // throw NoInternetException();
       }
       throw Exception(e.toString());
     }
