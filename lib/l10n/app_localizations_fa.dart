@@ -45,6 +45,33 @@ class AppLocalizationsFa extends AppLocalizations {
   String get ok => 'باشه';
 
   @override
+  String get onboardingGetStarted => 'شروع';
+
+  @override
+  String get onboardingLiveDescription => 'طلا، ارز و رمزارز؛ آخرین قیمت‌ها رو فقط در چند ثانیه چک کن.';
+
+  @override
+  String get onboardingLiveTitle => 'قیمت لحظه‌ای، همیشه به‌روز';
+
+  @override
+  String get onboardingNext => 'بعدی';
+
+  @override
+  String get onboardingPinDescription => 'روی هر کارتی که میخوای انگشتت رو نگه‌دار تا به پین‌شده‌ها اضافه بشه و همیشه جلوی چشمت باشه.';
+
+  @override
+  String get onboardingPinTitle => 'مهم‌هات رو پین کن';
+
+  @override
+  String get onboardingSkip => 'رد شدن';
+
+  @override
+  String get onboardingWidgetDescription => 'ویجت قیمتو رو به صفحه‌ی اصلیت اضافه کن تا به قیمت‌هایی که میخوای همون‌جا یه نگاهی بندازی.';
+
+  @override
+  String get onboardingWidgetTitle => 'ویجت صفحه‌ی اصلی؛ قیمت‌ها جلوی چشمت';
+
+  @override
   String get refreshFailedMessage => 'ممکنه قیمتا به‌روز نباشن';
 
   @override

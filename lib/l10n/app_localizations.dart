@@ -167,6 +167,60 @@ abstract class AppLocalizations {
   /// **'OK'**
   String get ok;
 
+  /// No description provided for @onboardingGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get onboardingGetStarted;
+
+  /// No description provided for @onboardingLiveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold, currency and crypto - check the latest rates in seconds.'**
+  String get onboardingLiveDescription;
+
+  /// No description provided for @onboardingLiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live prices, always up to date'**
+  String get onboardingLiveTitle;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingPinDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press any item to add it to Pinned and keep it one tap away.'**
+  String get onboardingPinDescription;
+
+  /// No description provided for @onboardingPinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin what matters'**
+  String get onboardingPinTitle;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingWidgetDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the Gheymato widget to your home screen and see your pinned rates at a glance.'**
+  String get onboardingWidgetDescription;
+
+  /// No description provided for @onboardingWidgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live prices on your home screen'**
+  String get onboardingWidgetTitle;
+
   /// No description provided for @refreshFailedMessage.
   ///
   /// In en, this message translates to:

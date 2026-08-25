@@ -7,6 +7,7 @@ import 'package:myket_updater/myket_updater.dart';
 
 import 'models/market_data.dart';
 import 'services/market_service.dart';
+import 'services/onboarding_service.dart';
 import 'services/version_service.dart';
 import 'settings.dart';
 import 'l10n/app_localizations.dart';
@@ -15,6 +16,7 @@ import 'widgets/crypto_screen.dart';
 import 'widgets/currency_screen.dart';
 import 'widgets/fade_through_tab_switcher.dart';
 import 'widgets/gold_screen.dart';
+import 'widgets/onboarding_screen.dart';
 import 'widgets/pinned_screen.dart';
 
 void main() async {
@@ -27,13 +29,47 @@ void main() async {
   // data is then fetched in the background by MyHome.
   final cachedMarket = await MarketService().loadCachedMarketData();
 
-  runApp(GheymatoApp(initialMarket: cachedMarket));
+  // The onboarding intro is shown exactly once, on the very first launch.
+  final showOnboarding = !await onboardingService.isCompleted();
+
+  runApp(
+    GheymatoApp(initialMarket: cachedMarket, showOnboarding: showOnboarding),
+  );
 }
 
+/// Root navigator key so the onboarding flow (which replaces the "home" route)
+/// can swap in the real home screen without knowing about it directly.
+final _rootNavigatorKey = GlobalKey<NavigatorState>();
+
 class GheymatoApp extends StatelessWidget {
-  const GheymatoApp({super.key, required this.initialMarket});
+  const GheymatoApp({
+    super.key,
+    required this.initialMarket,
+    this.showOnboarding = false,
+  });
 
   final MarketData? initialMarket;
+
+  /// True on the very first launch, while the intro screens should appear.
+  final bool showOnboarding;
+
+  /// Called when the user finishes (or skips) the onboarding: persists the
+  /// flag so it never shows again, then fades into the real home screen.
+  Future<void> _finishOnboarding() async {
+    await onboardingService.markCompleted();
+
+    final navigator = _rootNavigatorKey.currentState;
+    if (navigator == null) return;
+
+    navigator.pushReplacement(
+      PageRouteBuilder(
+        transitionDuration: const Duration(milliseconds: 350),
+        pageBuilder: (_, _, _) => MyHome(initialMarket: initialMarket),
+        transitionsBuilder: (_, animation, _, child) =>
+            FadeTransition(opacity: animation, child: child),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +83,7 @@ class GheymatoApp extends StatelessWidget {
         final bool isLangEn = settings.locale.languageCode == 'en';
         return MaterialApp(
           title: 'قیمتو',
+          navigatorKey: _rootNavigatorKey,
           localizationsDelegates: [
             AppLocalizations.delegate,
             ...GlobalMaterialLocalizations.delegates,
@@ -72,7 +109,9 @@ class GheymatoApp extends StatelessWidget {
             useMaterial3: true,
           ),
           themeMode: settings.themeMode,
-          home: MyHome(initialMarket: initialMarket),
+          home: showOnboarding
+              ? OnboardingScreen(onDone: _finishOnboarding)
+              : MyHome(initialMarket: initialMarket),
         );
       },
     );

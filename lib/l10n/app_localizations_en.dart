@@ -45,6 +45,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ok => 'OK';
 
   @override
+  String get onboardingGetStarted => 'Get Started';
+
+  @override
+  String get onboardingLiveDescription => 'Gold, currency and crypto - check the latest rates in seconds.';
+
+  @override
+  String get onboardingLiveTitle => 'Live prices, always up to date';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingPinDescription => 'Long-press any item to add it to Pinned and keep it one tap away.';
+
+  @override
+  String get onboardingPinTitle => 'Pin what matters';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingWidgetDescription => 'Add the Gheymato widget to your home screen and see your pinned rates at a glance.';
+
+  @override
+  String get onboardingWidgetTitle => 'Live prices on your home screen';
+
+  @override
   String get refreshFailedMessage => 'Something has gone wrong and we weren\'t able to refresh the data.';
 
   @override
